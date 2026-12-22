@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>视频</title>
+<style>
+  html, body { margin:0; padding:0; background:#000; height:100%; overflow:hidden; }
+  video { width:100%; height:100%; object-fit:contain; background:#000; display:block; }
+</style>
+</head>
+<body>
+<video id="v" src="video.mp4" playsinline webkit-playsinline x5-playsinline x5-video-player-type="h5" x5-video-player-fullscreen="true" preload="auto" controls></video>
+<script>
+  var v = document.getElementById('v');
+  function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  document.addEventListener('WeixinJSBridgeReady', tryPlay, false);
+  document.addEventListener('DOMContentLoaded', tryPlay);
+  window.addEventListener('load', tryPlay);
+  document.body.addEventListener('click', function(){ if (v.paused) tryPlay(); });
+</script>
+</body>
+</html>
